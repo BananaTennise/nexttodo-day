@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div class="form">
+      <div id="day" class="day"></div>
+      <label class="field"><span id="title-label"></span><input id="title" maxlength="200" enterkeyhint="done" /></label>
+      <nt-card>
+        <nt-row><span id="start-label"></span><nt-time id="start" slot="end" optional></nt-time></nt-row>
+        <nt-row><span id="end-label"></span><nt-time id="end" slot="end" optional></nt-time></nt-row>
+      </nt-card>
+      <div class="actions">
+        <nt-button id="remove" variant="danger"></nt-button>
+        <nt-button id="cancel" variant="text"></nt-button>
+        <nt-button id="save"></nt-button>
+      </div>
+    </div>
+    <script type="module" src="./src/edit.ts"></script>
+  </body>
+</html>

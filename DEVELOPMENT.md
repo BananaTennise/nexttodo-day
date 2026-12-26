@@ -2,9 +2,9 @@
 
 [English](DEVELOPMENT.en.md)
 
-这个仓库是用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的模板，它本身就是这个插件“今天截止”。
+这个仓库是 [NextTodo](https://github.com/JunieXD/NextTodo) 插件“一天”的代码，用 TypeScript 和 Vite 写。
 
-`README.md` 和 `README.en.md` 写给用户，会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里，`plugin.json` 里的截图（`screenshots`）显示在它上面；这份写给开发者，不打进插件包。写好插件后，把 README 的开头一段、“怎么用”和“权限”换成插件自己的，有设置页的加一节“设置”，截图换成插件自己的，这份改成插件自己的开发说明。名字、介绍、截图和 README 的写法见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)的“规范”，`npm run check -- --strict` 会查。
+`README.md` 和 `README.en.md` 写给用户，会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里，`plugin.json` 里的截图（`screenshots`）显示在它上面；这份写给开发者，不打进插件包。插件用到的组件和主题变量见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)的“规范”，`npm run check -- --strict` 会查。
 
 ## 开始
 
@@ -16,7 +16,7 @@
 4. 在 NextTodo 的“设置 → 插件 → 添加插件 → 从文件安装”里选它，就能看到效果。
 5. 边写边看：`npm run dev`，再在网页版或桌面 App 的“设置 → 插件”里打开“开发者模式”，改了代码几秒内就重新加载。`plugin.json` 改了要重新打包、从文件安装；手机上也是每次重新打包、从文件安装。
 
-页面在 `index.html` 和 `src/` 里。界面用 NextTodo 放进页面的组件（`<nt-button>`、`<nt-row>`、`<nt-task>` 等）和 `--nt-` 开头的主题变量，跟着 NextTodo 的主题、深浅色和字号变。
+页面在 `index.html` 和 `src/` 里：时间线页面是 `index.html`、`src/main.ts`、`src/style.css`；编辑已有安排的弹窗是 `edit.html`、`src/edit.ts`、`src/edit.css`，设置作息时间的弹窗是 `routine.html`、`src/routine.ts`、`src/routine.css`，都用 `nt.ui.dialog` 打开。添加新安排不走弹窗：在时间线空白处长按 0.25 秒后出现半透明选区、提示和两侧的具体时间，拖动改变时长，松手在时间线页面内从底部滑出“添加事项”面板，确认后一次 `nt.apply` 创建事项。已有安排方块的上、下边缘有拖动把手：长按上边缘 0.25 秒后才能通过拖动改开始时间，长按下边缘 0.25 秒后才能通过拖动改结束时间；按住边缘时左侧时间刻度显示起止时间；按住方块中间 0.25 秒后才能拖动整体平移。不做移动或调时间的短按仍打开编辑弹窗。时间轴每小时的显示高度是 `hourHeight`（默认 `HOUR` 为 64px）：在时间轴上双指捏合时按两指距离比例把它调到 64 到 192px 之间，以指下的那一分钟为锚点重新摆放时间线，保持这一分钟停在手指下；只重排和重绘，不写任务数据，松开后保留当前比例，缩到 64px 就回到默认显示。打开今天时，页面只用一次滚动定位当前时间：理想位置让当前时间落在可视高度的 35% 处；页面剩余滚动距离不足时就滚到文档的真实末尾，不额外增加底部留白（时间线下方始终只有固定的 24px 页边距）。当前时间在折叠的作息时段里时，改为定位下一个可见时段的开头，晚上则停在时间线末尾。作息时间保存在 `nt.storage` 的 `routine` 键里（`src/settings.ts`），形如 `{ "wake": "07:00", "sleep": "23:00", "fold": false }`；折叠后，没有事项的作息时段整个不画出来；早上（起床前）的作息时段有定时事项时，只把最早事项开始之前的部分折叠，晚上（睡眠后）的作息时段有定时事项时，只把最晚事项结束之后的部分折叠；实际折叠的时段写在时间轴下方。界面用 NextTodo 放进页面的组件（`<nt-button>`、`<nt-row>`、`<nt-time>` 等）和 `--nt-` 开头的主题变量，跟着 NextTodo 的主题、深浅色和字号变。
 
 ## 发布
 

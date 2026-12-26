@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div class="routine">
+      <p id="hint" class="hint"></p>
+      <nt-card>
+        <nt-row><span id="wake-label"></span><nt-time id="wake" slot="end"></nt-time></nt-row>
+        <nt-row><span id="sleep-label"></span><nt-time id="sleep" slot="end"></nt-time></nt-row>
+      </nt-card>
+      <div class="actions">
+        <nt-button id="cancel" variant="text"></nt-button>
+        <nt-button id="save"></nt-button>
+      </div>
+    </div>
+    <script type="module" src="./src/routine.ts"></script>
+  </body>
+</html>

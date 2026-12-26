@@ -1,0 +1,58 @@
+/* The dialog: the day it is for, the title, whether it has a time, then the buttons. NextTodo's background
+   shows through. */
+body {
+  margin: 0;
+}
+
+.form {
+  padding: 4px 0 8px;
+}
+
+.day {
+  margin: 8px max(var(--nt-card-margin), 16px) 4px;
+  font-size: 13px;
+  color: var(--nt-text-variant);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-inline: max(var(--nt-card-margin), 16px);
+  font-size: 13px;
+  color: var(--nt-text-variant);
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: var(--nt-font);
+  font-size: 17px;
+  color: var(--nt-text);
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-small);
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--nt-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px max(var(--nt-card-margin), 16px) 0;
+}
+
+/* Deleting apart, at the start; cancelling and saving at the end. */
+#remove {
+  margin-inline-end: auto;
+}
+
+#remove[hidden] + #cancel {
+  margin-inline-start: auto;
+}

@@ -1,0 +1,22 @@
+/* The routine dialog: a short explanation, the two times, then the buttons. NextTodo's background shows through. */
+body {
+  margin: 0;
+}
+
+.routine {
+  padding: 4px 0 8px;
+}
+
+.hint {
+  margin: 8px max(var(--nt-card-margin), 16px) 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nt-text-variant);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 20px max(var(--nt-card-margin), 16px) 0;
+}

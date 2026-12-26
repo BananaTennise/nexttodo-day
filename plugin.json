@@ -1,13 +1,17 @@
 {
-  "name": { "zh": "今天截止", "en": "Due today" },
-  "description": { "zh": "列出今天截止和已经过期的事项", "en": "Lists the tasks due today or overdue" },
-  "author": { "name": "NextTodo" },
+  "name": { "zh": "一天", "en": "Day" },
+  "description": { "zh": "按时间线计划或者安排一天的事项：长按空白处添加，拖动调整时间", "en": "Plan a day on a timeline: hold an empty time to add, drag to adjust the time" },
+  "author": { "name": "BananaTennise" },
   "version": "1.0.0",
-  "api": "1.0",
+  "api": "1.5",
   "categories": ["view"],
   "icon": "icon.svg",
   "screens": ["phone", "computer"],
-  "screenshots": ["screenshot.png"],
-  "permissions": ["read"],
-  "pages": [{ "id": "today", "title": { "zh": "今天截止", "en": "Due today" }, "icon": "icon.svg", "file": "index.html" }]
+  "screenshots": ["screenshot.png", "screenshot-longpress.png", "screenshot-sheet.png"],
+  "permissions": ["read", "write", "attach"],
+  "pages": [{ "id": "day", "title": { "zh": "一天", "en": "Day" }, "icon": "icon.svg", "file": "index.html" }],
+  "dialogs": [
+    { "id": "edit", "file": "edit.html" },
+    { "id": "routine", "file": "routine.html" }
+  ]
 }
